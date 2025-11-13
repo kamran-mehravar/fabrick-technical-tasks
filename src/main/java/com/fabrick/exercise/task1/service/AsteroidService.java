@@ -14,23 +14,26 @@ import reactor.core.publisher.Mono;
 
 import java.time.LocalDate;
 import java.util.*;
+import org.springframework.context.annotation.Profile;
+
+
 
 @Service
 @RequiredArgsConstructor
 public class AsteroidService {
 
     private final NasaClient nasaClient;
-    private final Cache<String, Mono<JsonNode>> asteroidCacheMono; 
+    private final Cache<String, Mono<JsonNode>> generalCache;
 
-    private Mono<JsonNode> getAsteroidJsonCached(String asteroidId) {
-    String key = "neo:" + asteroidId;
+    private Mono<JsonNode> getAsteroidJsonCached(String asteroidId){
+    String key = "t1:neo:" + asteroidId;
    
 
     System.out.println("---- [Checking] cache for key =" + key);
 
-    return asteroidCacheMono.get(key, k -> {
-        
-        System.out.println("---- [OPS!!Cache MISS ] ------>> =====[calling NASA API for]===== " + asteroidId);
+    return generalCache.get(key, k -> {
+
+        System.out.println("---- [NO Cache ] ------>> =====[calling NASA API for]===== " + asteroidId);
         return nasaClient.lookupNeoById(asteroidId).cache();
     });
     }

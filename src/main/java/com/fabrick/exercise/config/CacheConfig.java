@@ -1,4 +1,4 @@
-package com.fabrick.exercise.task1.config;
+package com.fabrick.exercise.config;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.github.benmanes.caffeine.cache.Cache;
@@ -23,20 +23,20 @@ public class CacheConfig {
 }
 */
 //with value from application.yml
+
+
 @Configuration
 public class CacheConfig {
 
-    
     @Value("${app.cache.ttl-hours:12}")
     private int ttlHours;
 
     @Bean
-    public Cache<String, Mono<JsonNode>> asteroidCacheMono() {
+    public Cache<String, Mono<JsonNode>> generalCache() {
         System.out.println("========== Cache TTL set to ==========> " + ttlHours + " hours");
-
         return Caffeine.newBuilder()
                 .maximumSize(1000)
-                .expireAfterWrite(Duration.ofHours(ttlHours))  
+                .expireAfterWrite(Duration.ofHours(ttlHours))
                 .build();
     }
 }

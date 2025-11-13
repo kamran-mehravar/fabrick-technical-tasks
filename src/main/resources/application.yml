@@ -1,19 +1,40 @@
 server:
   port: 8080
 
+##########################
+# NASA (Task 1)
+##########################
 app:
   nasa:
-    base-url: https://api.nasa.gov/neo/rest/v1
+    base-url: "https://api.nasa.gov/neo/rest/v1"
     api-key: ${NASA_API_KEY:DEMO_KEY}
-  cache:
-    ttl-hours: 12  
 
+##########################
+# AWC (Task 2)
+##########################
+  awc:
+    base-url: "https://aviationweather.gov"
+
+##########################
+# Shared Cache Settings
+##########################
+  cache:
+    ttl-hours: 6   
+
+
+##########################
+# JSON Formatting
+##########################
 spring:
-  main:
-    web-application-type: reactive
   jackson:
     serialization:
-      indent_output: true   
+      indent-output: true
 
 
-   
+##########################
+# Logging
+##########################
+logging:
+  level:
+    "[com.fabrick.exercise.task1]": INFO
+    "[com.fabrick.exercise.task2]": INFO
